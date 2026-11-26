@@ -473,7 +473,9 @@ corpusRouter.get(
       return;
     }
     const q = req.query as Record<string, string | undefined>;
-    const limit = Math.min(Math.max(parseInt(q['limit'] ?? '50', 10) || 50, 1), 200);
+    // Free Forms loads the whole library in one call and buckets it client-side,
+    // so the cap must sit above the library size or older items silently vanish.
+    const limit = Math.min(Math.max(parseInt(q['limit'] ?? '50', 10) || 50, 1), 2000);
     const offset = Math.max(parseInt(q['offset'] ?? '0', 10) || 0, 0);
 
     const whereClauses: string[] = [];

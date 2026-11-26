@@ -59,7 +59,7 @@ export default function FreeFormsOverviewPage() {
     setError(null);
     try {
       const [{ items }, nbMap, tagList] = await Promise.all([
-        listItems({ tag: tag ?? undefined, limit: 500 }),
+        listItems({ tag: tag ?? undefined, limit: 2000 }),
         fetchNotebookMap(),
         listTags(),
       ]);

@@ -65,7 +65,7 @@ export default function FreeFormTypePage() {
       // Fetch everything and bucket by display type (uploads + generated
       // artifacts share these sections), and resolve notebook names for "From".
       const [{ items: all }, nbMap] = await Promise.all([
-        listItems({ limit: 500 }),
+        listItems({ limit: 2000 }),
         fetchNotebookMap(),
       ]);
       setItems(
